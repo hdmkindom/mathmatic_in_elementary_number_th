@@ -18,6 +18,15 @@ namespace Excat_Division
 -- def m|n
 def e_dvd (m n : ℤ) (h : m ≠ 0) : Prop := ∃ q : ℤ, n = q * m
 
+-- 值得注意的是, mathlib中并没有对除数非0的限制
+-- 故有其等价定义,借用mathlib 中的 int m|n
+-- instance : Dvd Int where
+-- dvd a b := Exists (fun c => b = a * c)
+def e_dvd_equiv (m n : ℤ) (h : m ≠ 0) : Prop := m ∣ n
+
+#check e_dvd_equiv
+
+
 -- ### Proposition 1.1 (Mutual Divisibility Implies Equality)
 
 -- If m |n and n |m, then m = ±n.
@@ -62,6 +71,7 @@ theorem e_dvd_iff_eq (m n : ℤ) (hm : m ≠ 0) (hn : n ≠ 0) :
       rw [h2]
       ring
 
+
 -- ### Proposition 1.2 (Transitivity of Divisibility)
 
 -- If d|m and m|n, then d|n.
@@ -74,6 +84,7 @@ theorem e_dvd_trans (d m n : ℤ) (hd : d ≠ 0) (hm : m ≠ 0) (hn : n ≠ 0) :
   rw [h2, h1]
   ring
 
+
 -- ### Proposition 1.3 (Divisibility of Linear Combination)
 
 -- If d|m and d|n, then d|am + bn for any a, b ∈Z.
@@ -85,6 +96,7 @@ theorem e_dvd_add_mul (d m n a b : ℤ) (hd : d ≠ 0) (hm : m ≠ 0) (hn : n �
   use a * m' + b * n'
   rw [h1, h2]
   ring
+
 
 -- ### Proposition 1.4 (Bound of Divisors)
 
@@ -116,6 +128,7 @@ theorem e_dvd_le (m n : ℤ) (hm : m ≠ 0) (hn : n ≠ 0) :
   have h_le : |m| * 1 ≤ |n| := by -- 中间步处理
     exact (mul_le_mul_of_nonneg_left hq (abs_nonneg m)).trans_eq h_abs'.symm
   linarith
+
 
 -- ### Corollary 1.1 (Divisibility with Restriction Forces Zero)
 

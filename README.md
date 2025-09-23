@@ -41,6 +41,6 @@
 
 1. 讲义中使用的 `Definition`, 通常用 `def` 表示
 
-2. 因为lean中用来陈述和证明数学命题的关键词 仅有 `theorem`, `lemma`, `example` 无法满足讲义中所使用的 `Proposition` `Corollary` `Theorem` 等需求, 故在证明过程中均用 `theorem` 表示. 而讲义中的 `Lemma`, 在证明过程中使用同名 `lemma` 表示
+2. 因为lean中用来陈述和证明数学命题的关键词 仅有 `theorem`, `lemma`, `example` 无法满足讲义中所使用的 `Proposition` `Corollary` `Theorem` 等需求, 故在证明过程中均用 `theorem` 表示. 而讲义中的 `Lemma`,以及讲义中未出现但是为了方便后续证明的小命题, 在证明过程中使用同名 `lemma` 表示
 
 3. 在 mathlib 中 已有的部分基础命题, 统一使用 mathlib 中给的证明或命题表示
